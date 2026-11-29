@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.bestonetechnologies.com/</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/tools</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/json-formatter</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/jwt-decoder</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/base64-encoder-decoder</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/url-encoder-decoder</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/sql-formatter</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/xml-formatter</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/unix-timestamp-converter</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/uuid-generator</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/password-generator</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/text-diff-checker</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/about</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/contact</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/privacy</loc></url>
+  <url><loc>https://tools.bestonetechnologies.com/terms</loc></url>
+</urlset>
