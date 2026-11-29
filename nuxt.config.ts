@@ -32,7 +32,7 @@ export default defineNuxtConfig({
         {
           innerHTML: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`
         },
         {
           src: 'https://www.googletagmanager.com/gtm.js?id=GTM-KW3ZJS56',
