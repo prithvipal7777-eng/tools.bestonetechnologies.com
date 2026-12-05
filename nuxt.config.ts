@@ -32,10 +32,11 @@ export default defineNuxtConfig({
         {
           innerHTML: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`
+gtag('js', new Date());
+gtag('config', 'G-0GV53JG4ST');`
         },
         {
-          src: 'https://www.googletagmanager.com/gtm.js?id=GTM-KW3ZJS56',
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-0GV53JG4ST',
           async: true
         },
         {
@@ -49,7 +50,7 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`
   nitro: {
     prerender: {
       routes: [
-        '/tools', '/json-formatter', '/jwt-decoder', '/base64-encoder-decoder',
+        '/tools', '/json-formatter', '/json-validator', '/regex-tester', '/jwt-decoder', '/base64-encoder-decoder',
         '/url-encoder-decoder', '/sql-formatter', '/xml-formatter',
         '/unix-timestamp-converter', '/uuid-generator', '/password-generator',
         '/text-diff-checker', '/privacy', '/terms', '/about', '/contact', '/admin'

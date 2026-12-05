@@ -36,6 +36,34 @@ export const tools: ToolInfo[] = [
     related: ['jwt-decoder', 'xml-formatter', 'text-diff-checker']
   },
   {
+    slug: 'json-validator', name: 'JSON Validator & Converter', shortName: 'JSON Validator',
+    category: 'JSON Tools', icon: '✓{}',
+    description: 'Validate JSON with exact error locations, then beautify or convert it to CSV, XML, or YAML.',
+    keywords: ['json validator', 'json lint', 'json checker', 'json to csv', 'json to xml', 'json to yaml'],
+    intro: 'Check JSON as you type with precise line and column error reporting, duplicate-key warnings, and structure statistics. Valid JSON can be beautified, minified, key-sorted, or converted to CSV, XML, or YAML — all locally in your browser.',
+    example: '{\n  "menu": {\n    "id": "file",\n    "popup": { "menuitem": [{ "value": "New" }, { "value": "Open" }] }\n  }\n}',
+    faqs: [
+      { question: 'How does the validator find the exact error?', answer: 'Input is checked by a strict RFC 8259 parser that reports the line and column of the first problem, such as a trailing comma, single quotes, or a missing closing bracket.' },
+      { question: 'How are nested objects converted to CSV?', answer: 'Each array item becomes a row. Nested object properties are flattened into dot-separated column names (for example address.city), and nested arrays are written as JSON text in a single cell.' },
+      { question: 'Is my JSON uploaded?', answer: 'No. Validation and conversion run entirely in your browser, including files you upload with the file picker.' }
+    ],
+    related: ['json-formatter', 'xml-formatter', 'regex-tester']
+  },
+  {
+    slug: 'regex-tester', name: 'Regex Tester & Debugger', shortName: 'Regex Tester',
+    category: 'Developer Tools', icon: '.*',
+    description: 'Test JavaScript regular expressions live with match highlighting, groups, explanations, and unit tests.',
+    keywords: ['regex', 'regular expression', 'regexp', 'pattern', 'match', 'replace', 'tester'],
+    intro: 'Build and debug JavaScript regular expressions with live match highlighting, capture group details, a token-by-token explanation, substitution preview, and unit tests. Patterns run in a background worker with a timeout, so a runaway expression cannot freeze the page.',
+    example: 'Pattern: (?<user>[\\w.+-]+)@(?<domain>[\\w-]+\\.[\\w.-]+)\nFlags:   gi\nText:    Contact sales@bestone.dev or support@example.co.uk',
+    faqs: [
+      { question: 'Which regex flavor does this tester use?', answer: 'It uses your browser’s JavaScript (ECMAScript) regex engine, so results match what RegExp does in JavaScript and Node.js. Syntax specific to PCRE, Python, or Java may behave differently.' },
+      { question: 'What happens if my pattern is very slow?', answer: 'Evaluation runs in a Web Worker and is stopped after two seconds. This usually indicates catastrophic backtracking caused by nested quantifiers such as (a+)+.' },
+      { question: 'Is my test data sent anywhere?', answer: 'No. Patterns, test strings, and unit tests are processed locally in your browser.' }
+    ],
+    related: ['json-validator', 'text-diff-checker', 'url-encoder-decoder']
+  },
+  {
     slug: 'jwt-decoder', name: 'JWT Decoder', shortName: 'JWT Decoder',
     category: 'Security Utilities', icon: 'JWT',
     description: 'Inspect a JWT header and payload without sending it anywhere.',

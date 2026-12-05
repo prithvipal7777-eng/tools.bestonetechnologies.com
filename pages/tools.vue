@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'All Developer Tools',
-  meta: [{ name: 'description', content: 'Browse all free BestOne developer tools for JSON, encoding, SQL, XML, timestamps, passwords, and text.' }],
+  meta: [{ name: 'description', content: 'Browse all free BestOne developer tools for JSON validation, regex testing, encoding, SQL, XML, timestamps, passwords, and text.' }],
   link: [{ rel: 'canonical', href: 'https://tools.bestonetechnologies.com/tools' }]
 })
 

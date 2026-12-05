@@ -48,7 +48,18 @@ useHead(() => {
         operatingSystem: 'Any',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
       }).replace(/</g, '\\u003C')
-    }]
+    }, ...(current.faqs.length ? [{
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: current.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+        }))
+      }).replace(/</g, '\\u003C')
+    }] : [])]
   }
 })
 
@@ -104,6 +115,10 @@ const toolResult = ref<{ text: string; notice?: string } | null>(null)
 watch(() => tool.value?.slug, slug => {
   if (slug) recordUsage(slug, 'opened', String(runtimeConfig.public.apiBase))
 }, { immediate: true })
+
+const recordCustomAction = () => {
+  if (tool.value) recordUsage(tool.value.slug, 'action_completed', String(runtimeConfig.public.apiBase))
+}
 
 const clearTool = () => {
   input.value = ''
@@ -243,7 +258,9 @@ const downloadOutput = () => {
           <span class="tool-privacy-note">Private by default · processed in your browser</span>
         </div>
 
-        <section class="tool-workspace tool-workspace-full" :class="{ 'diff-workspace': isDiffTool }" :aria-label="`${tool.name} workspace`">
+        <JsonValidatorWorkspace v-if="tool.slug === 'json-validator'" @evaluated="recordCustomAction" />
+        <RegexTesterWorkspace v-else-if="tool.slug === 'regex-tester'" @evaluated="recordCustomAction" />
+        <section v-else class="tool-workspace tool-workspace-full" :class="{ 'diff-workspace': isDiffTool }" :aria-label="`${tool.name} workspace`">
           <div v-if="isTimestampTool" class="mb-3">
             <label class="form-label d-block">I want to convert</label>
             <div class="d-flex flex-wrap gap-3">
@@ -426,7 +443,17 @@ const downloadOutput = () => {
           <h2>About the {{ tool.shortName }}</h2>
           <p>{{ tool.intro }}</p>
           <h2 class="mt-4">How to use this tool</h2>
-          <ol class="mb-0">
+          <ol v-if="tool.slug === 'json-validator'" class="mb-0">
+            <li>Paste JSON, upload a .json file, or choose “Load sample”. It is validated automatically as you type.</li>
+            <li>If the JSON is invalid, read the line and column in the error banner and choose “Go to error”.</li>
+            <li>Beautify, minify, sort keys, or convert valid JSON to CSV, XML, or YAML, then copy or download the result.</li>
+          </ol>
+          <ol v-else-if="tool.slug === 'regex-tester'" class="mb-0">
+            <li>Type a regular expression and toggle flags such as g (global) or i (case-insensitive).</li>
+            <li>Enter a test string — matches are highlighted live and listed with their capture groups.</li>
+            <li>Optionally enable substitution or add unit tests to check strings that should and should not match.</li>
+          </ol>
+          <ol v-else class="mb-0">
             <li v-if="isPasswordTool">Choose a password length and one or more character sets above.</li>
             <li v-else-if="isUuidTool">Choose how many unique UUIDs to generate.</li>
             <li v-else-if="isDiffTool">Paste the original text and the revision into the two input fields above.</li>

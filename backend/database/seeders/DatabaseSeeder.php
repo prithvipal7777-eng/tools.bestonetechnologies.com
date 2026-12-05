@@ -36,7 +36,10 @@ class DatabaseSeeder extends Seeder
             ['UUID v4 Generator', 'uuid-generator', 'Generate random UUID v4 identifiers, one or in bulk.', 'Developer Tools', 'ID', 'uuid,guid,v4,random identifier,generate'],
             ['Secure Password Generator', 'password-generator', 'Create strong random passwords with customizable character sets.', 'Security Utilities', '•••', 'password,secure,random,generator,strength'],
             ['Text Diff Checker', 'text-diff-checker', 'Compare two pieces of text and highlight additions and deletions.', 'Text Utilities', '±', 'diff,compare text,line diff,text comparison'],
+            ['JSON Validator & Converter', 'json-validator', 'Validate JSON with exact error locations, then beautify or convert it to CSV, XML, or YAML.', 'JSON Tools', '✓{}', 'json validator,json lint,json checker,json to csv,json to xml,json to yaml'],
+            ['Regex Tester & Debugger', 'regex-tester', 'Test JavaScript regular expressions live with match highlighting, groups, explanations, and unit tests.', 'Developer Tools', '.*', 'regex,regular expression,regexp,pattern,match,replace,tester'],
         ];
+        $featuredSlugs = ['json-formatter', 'json-validator', 'regex-tester', 'jwt-decoder', 'base64-encoder-decoder', 'sql-formatter'];
 
         foreach ($tools as $index => [$name, $slug, $description, $category, $icon, $keywords]) {
             Tool::query()->updateOrCreate(
@@ -49,7 +52,7 @@ class DatabaseSeeder extends Seeder
                     'icon' => $icon,
                     'processing_type' => 'browser',
                     'is_active' => true,
-                    'is_featured' => $index < 6,
+                    'is_featured' => in_array($slug, $featuredSlugs, true),
                     'meta_title' => $name.' | BestOne Developer Tools',
                     'meta_description' => $description.' Free, fast, and processed locally in your browser.',
                     'canonical_url' => 'https://tools.bestonetechnologies.com/'.$slug,

@@ -2,7 +2,7 @@
 useHead({
   title: 'Free Online Developer Tools',
   meta: [
-    { name: 'description', content: 'Free online developer tools for JSON, JWT, Base64, SQL, XML, timestamps, UUIDs, passwords, and text diffs. Fast, private, and browser-based.' },
+    { name: 'description', content: 'Free online developer tools: JSON formatter and validator, regex tester, JWT decoder, Base64, SQL, XML, timestamps, UUIDs, passwords, and text diffs. Fast, private, and browser-based.' },
     { property: 'og:title', content: 'BestOne Developer Tools' },
     { property: 'og:description', content: 'Free developer utilities that run privately in your browser.' }
   ],
@@ -28,7 +28,7 @@ const activeCategory = ref('All tools')
 const { publicTools, publicCategories } = usePublicTools()
 const popularTools = computed(() => {
   const featured = publicTools.value.filter(tool => tool.isFeatured)
-  return featured.length ? featured : publicTools.value.filter(tool => ['json-formatter', 'jwt-decoder', 'base64-encoder-decoder', 'sql-formatter', 'password-generator', 'text-diff-checker'].includes(tool.slug))
+  return featured.length ? featured : publicTools.value.filter(tool => ['json-formatter', 'json-validator', 'regex-tester', 'jwt-decoder', 'base64-encoder-decoder', 'sql-formatter'].includes(tool.slug))
 })
 const visibleTools = computed(() => {
   let list = activeCategory.value === 'All tools' ? popularTools.value : publicTools.value.filter(tool => tool.category === activeCategory.value)
@@ -64,7 +64,7 @@ const visibleTools = computed(() => {
           <h2 class="section-title mb-1">Tools for your day-to-day</h2>
           <p class="section-subtitle mb-0">Quick answers to common developer tasks, without leaving your browser.</p>
         </div>
-        <NuxtLink to="/tools" class="arrow-link">Browse all 10 tools <span aria-hidden="true">→</span></NuxtLink>
+        <NuxtLink to="/tools" class="arrow-link">Browse all {{ publicTools.length }} tools <span aria-hidden="true">→</span></NuxtLink>
       </div>
       <div class="d-flex flex-wrap gap-2 mb-4">
         <button
